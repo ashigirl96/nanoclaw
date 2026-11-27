@@ -62,32 +62,8 @@ _Avoid_: channel registration
 ## Platform
 
 **Platform**:
-人がやり取りに使うメッセージングサービス。Slack、Discord、WhatsApp、email、GitHub などの外部のものと、Host が自ら配信する Console がある。
+人がやり取りに使う外部のメッセージングサービス。Slack、Discord、WhatsApp、email、GitHub など。
 _Avoid_: channel, channel type, service
-
-**Console**:
-Host が自ら配信する、Owner だけが使う Platform。Agent Group を一覧に並べ、Agent Group ごとに 1 つの Chat を持ち、Owner が Group Chat を作れる。
-_Avoid_: web UI, local-web, dashboard
-
-**Inbox**:
-Console の中で Owner の DM にあたる Chat。どの Agent Group の Chat にも属さない Approval Request や知らせが届く。
-_Avoid_: notifications, DM
-
-**Group Chat**:
-Console の中で Owner が作り、複数の Agent Group が加わる Chat。Agent は Mention されたときだけ答える。
-_Avoid_: room, multi-agent chat
-
-**Library**:
-Console で Agent Group ごとに見られる、その Agent が Console に届けたファイルの一覧。
-_Avoid_: artifacts, files, workspace
-
-**Label**:
-Console で Agent Group の名前の下に添える、その Agent の役割を書いた短い一行。名前とは別のもので、Agent 自身は知らない。
-_Avoid_: tagline, subtitle, description, display name
-
-**Avatar**:
-Console で Agent Group を表す画像。Owner が選んだ画像が無ければ、その Agent Group 専用の Slack bot の画像を使う。
-_Avoid_: icon, profile picture
 
 **Channel**:
 NanoClaw が 1 つの identity で Platform につなぐ連携。1 つの Platform に複数の Channel を持てる。
@@ -240,10 +216,6 @@ _Avoid_: messages_out row, message_out
 Agent ができない操作を、代わりに Host に頼む Outbound Message。Agent Group の設定変更、Agent の作成、`ncl` コマンドの実行など。中には Privileged Action のものもある。
 _Avoid_: outbound system message
 
-**Question**:
-Agent が Chat に出す、選択肢か入力欄を持つ問いかけ。人はいつ答えてもよく、答えは Agent に届く。Approver に向けた Approval Request とは別物。
-_Avoid_: card, prompt, ask, form
-
 **Run Log**:
 Agent が Task を実行したときの経過を記録する Outbound Message。
 _Avoid_: task_log
@@ -383,10 +355,6 @@ _Avoid_: secret, token
 **Account Connection**:
 Agent Group が外部サービスを続けて使えるよう、Gateway の側で Credential を用意する手続き。1 回の request を許すだけの Credential Approval とは別物。
 _Avoid_: connect, OAuth approval
-
-**Connected Account**:
-Gateway が Credential を持っている、外部サービスのアカウント 1 つ。Account Connection の結果できる。
-_Avoid_: connection, app, integration
 
 **Gateway Outage**:
 Gateway が使えない状態。その間 Host は Container を動かさず、届いた Inbound Message は Pending のまま待つ。
